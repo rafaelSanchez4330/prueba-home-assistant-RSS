@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  thermostat:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mosquitto
+    environment:
+      # Configuraremos estas variables de entorno en Go para conectarnos a Mosquitto
+      - MQTT_BROKER=tcp://mosquitto:1883
+      - MQTT_CLIENT_ID=thermostat_simulator
+    networks:
+      - iot_net
+
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    networks:
+      - iot_net
+
+networks:
+  iot_net:
+    driver: bridge

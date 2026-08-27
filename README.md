@@ -24,6 +24,20 @@ La prueba evalúa criterio técnico: el diseño del dispositivo, de su API y de 
 
    El dispositivo debe aparecer en Home Assistant como una o más entidades, reflejar su estado en tiempo razonable y poder controlarse desde la interfaz de Home Assistant. Existe más de un camino válido para lograrlo; elige uno y justifica por qué.
 
+## Cómo Ejecutarlo (Local)
+
+El proyecto está contenedorizado con **Docker** para asegurar que pueda levantarse en cualquier sistema operativo sin necesidad de instalar entornos de desarrollo (ni Go, ni brokers MQTT locales).
+
+1. Asegúrate de tener instalado [Docker](https://www.docker.com/) y **Docker Compose**.
+2. Abre una terminal en la raíz de este proyecto y ejecuta:
+   ```bash
+   docker compose up -d --build
+   ```
+3. El simulador levantará su propia interfaz web en: [http://localhost:8080](http://localhost:8080)
+4. El servicio incluye un broker MQTT local (Mosquitto) en el puerto `1883` listo para integrarse con tu instancia de Home Assistant.
+
+---
+
 ## Entregables
 
 - El código fuente del dispositivo simulado y de la integración.

@@ -7,10 +7,10 @@ Se eligió simular un **Termostato** porque permite demostrar el manejo de estad
 
 ## 2. Stack Tecnológico
 
-### Backend y Motor de Simulación: Golang (Go)
-*   **Decisión:** Se optó por Go para el proceso principal del simulador.
-*   **Justificación:** Go permite compilar todo el proyecto en un **único archivo binario ejecutable**. Esto maximiza la portabilidad y cumple con el criterio de "fácil de levantar", ya que no requiere que el evaluador instale entornos virtuales (como en Python) ni dependencias de Node.js.
-*   **Trade-offs:** Go requiere un manejo de errores más explícito y carece de generación automática de documentación de APIs de la misma forma nativa que FastAPI. Sin embargo, la ganancia en simplicidad de despliegue y su excelente modelo de concurrencia (Gorutinas) para ejecutar la simulación física en paralelo al servidor web, justifican la elección.
+### Backend y Motor de Simulación: Golang (Go) + Docker
+*   **Decisión:** Se optó por Go para el proceso principal del simulador, empaquetado en un contenedor Docker mediante un *Multi-stage build*.
+*   **Justificación:** Go permite manejar eficientemente la concurrencia (el loop de simulación vs el servidor HTTP) usando Gorutinas. Al combinar la compilación de Go en un único binario estático con una imagen base ligera (`alpine` o `scratch`) de Docker, se logra una **portabilidad absoluta** y un despliegue sumamente limpio. Esto cumple de manera óptima el criterio de "fácil de levantar" porque el evaluador solo necesita ejecutar `docker compose up`, sin necesidad de instalar Go ni preocuparse por la arquitectura de su sistema. Además, el `docker-compose` incluye un broker MQTT (Mosquitto) listo para desarrollo.
+*   **Trade-offs:** Go requiere un manejo de errores más explícito, pero la ganancia en consumo de recursos y el despliegue mediante Docker justifican la elección, ya que replica de cerca un entorno de producción o de Edge computing moderno.
 
 ### Frontend (UI Web): Vanilla HTML/CSS/JS
 *   **Decisión:** Interfaz web clásica, sin frameworks como React o Vue.
