@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termostato Inteligente</title>
+    <!-- Modern Typography: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="thermostat-card" id="thermostat-card">
+            
+            <div class="header">
+                <h2>Salón Principal</h2>
+                <div class="status-indicator" id="status-indicator"></div>
+            </div>
+
+            <div class="dial-container">
+                <div class="dial" id="dial">
+                    <svg viewBox="0 0 200 200" class="dial-svg">
+                        <circle cx="100" cy="100" r="90" class="track"></circle>
+                        <!-- Stroke-dasharray and stroke-dashoffset will be used for a progress effect -->
+                        <circle cx="100" cy="100" r="90" class="progress" id="dial-progress"></circle>
+                    </svg>
+                    <div class="dial-inner">
+                        <span class="label">Actual</span>
+                        <div class="temp-display">
+                            <span id="current-temp">--</span><span class="degree">°</span>
+                        </div>
+                        <div class="target-display">
+                            <span>Objetivo: <span id="target-temp">--</span>°</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="btn-down" class="btn-control">-</button>
+                <div class="mode-selector">
+                    <button id="btn-heat" class="btn-mode">Calor</button>
+                    <button id="btn-off" class="btn-mode">Off</button>
+                    <button id="btn-cool" class="btn-mode">Frío</button>
+                </div>
+                <button id="btn-up" class="btn-control">+</button>
+            </div>
+            
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
