@@ -28,6 +28,9 @@ type Thermostat struct {
 	targetTemp  float64
 	mode        Mode
 	
+	// Callback opcional cuando el estado cambia
+	onStateChanged func()
+
 	// Canal para detener la simulación si es necesario
 	stopChan chan struct{}
 }
@@ -43,6 +46,12 @@ func NewThermostat(initialTemp, initialTarget float64, initialMode Mode) *Thermo
 	return t
 }
 
+// SetOnStateChanged define la función a llamar cuando el estado cambia
+func (t *Thermostat) SetOnStateChanged(cb func()) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	t.onStateChanged = cb
+}
 // GetState devuelve una copia segura del estado actual
 func (t *Thermostat) GetState() State {
 	t.mu.RLock()
@@ -57,15 +66,25 @@ func (t *Thermostat) GetState() State {
 // SetTargetTemp actualiza la temperatura objetivo
 func (t *Thermostat) SetTargetTemp(temp float64) {
 	t.mu.Lock()
-	defer t.mu.Unlock()
 	t.targetTemp = temp
+	cb := t.onStateChanged
+	t.mu.Unlock()
+	
+	if cb != nil {
+		cb()
+	}
 }
 
 // SetMode actualiza el modo de operación
 func (t *Thermostat) SetMode(mode Mode) {
 	t.mu.Lock()
-	defer t.mu.Unlock()
 	t.mode = mode
+	cb := t.onStateChanged
+	t.mu.Unlock()
+	
+	if cb != nil {
+		cb()
+	}
 }
 
 // StartSimulation inicia el bucle de inercia térmica en una gorutina
@@ -93,30 +112,38 @@ func (t *Thermostat) StopSimulation() {
 // tick es la función que simula el calentamiento o enfriamiento
 func (t *Thermostat) tick() {
 	t.mu.Lock()
-	defer t.mu.Unlock()
-
+	
 	// Simulación simple: cambiamos la temperatura en 0.5 grados por tick si es necesario
 	delta := 0.5
+	changed := false
 
 	switch t.mode {
 	case ModeHeat:
 		if t.currentTemp < t.targetTemp {
 			t.currentTemp += delta
-			// Asegurarnos de no pasarnos
 			if t.currentTemp > t.targetTemp {
 				t.currentTemp = t.targetTemp
 			}
+			changed = true
 		}
 	case ModeCool:
 		if t.currentTemp > t.targetTemp {
 			t.currentTemp -= delta
-			// Asegurarnos de no pasarnos
 			if t.currentTemp < t.targetTemp {
 				t.currentTemp = t.targetTemp
 			}
+			changed = true
 		}
 	case ModeOff:
-		// Opcional: simular que la temperatura tiende a la ambiente lentamente
-		// Por simplicidad, en modo off no cambia la temperatura a menos que definamos una Temp Ambiente.
+		// Opcional: simular inercia a temperatura ambiente
+	}
+
+	// Guardamos el callback localmente para no retener el lock al llamarlo
+	cb := t.onStateChanged
+	t.mu.Unlock()
+
+	// Si hubo un cambio y hay un callback, lo llamamos
+	if changed && cb != nil {
+		cb()
 	}
 }
