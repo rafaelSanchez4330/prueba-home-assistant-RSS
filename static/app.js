@@ -80,17 +80,30 @@ document.addEventListener('DOMContentLoaded', () => {
         elProgress.style.strokeDashoffset = offset;
     }
 
+    const elBanner = document.getElementById('connection-banner');
+
     // API Calls
     async function fetchState() {
         try {
             const res = await fetch('/api/state');
+            if (!res.ok) throw new Error('API Error');
             const data = await res.json();
+            
+            // Si nos reconectamos, ocultamos el banner
+            if (!elBanner.classList.contains('hidden')) {
+                elBanner.classList.add('hidden');
+                elCard.style.opacity = '1';
+            }
+
             currentTemp = data.current_temp;
             targetTemp = data.target_temp;
             mode = data.mode;
             updateUI();
         } catch (e) {
             console.error('Error fetching state', e);
+            // Mostrar banner de desconexión
+            elBanner.classList.remove('hidden');
+            elCard.style.opacity = '0.5';
         }
     }
 

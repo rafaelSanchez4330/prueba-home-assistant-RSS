@@ -243,3 +243,25 @@ body {
 
 .mode-heat .btn-mode.active { background: var(--color-heat); color: white; }
 .mode-cool .btn-mode.active { background: var(--color-cool); color: #000; }
+
+/* Connection Banner */
+.connection-banner {
+    background: rgba(255, 59, 48, 0.2);
+    border: 1px solid rgba(255, 59, 48, 0.5);
+    color: #FF3B30;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.connection-banner.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    display: none;
+}
