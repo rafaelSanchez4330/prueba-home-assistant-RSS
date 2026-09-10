@@ -5,15 +5,14 @@ FROM golang:1.24-alpine AS builder
 WORKDIR /app
 
 # Copiar dependencias (si hay)
-COPY go.mod ./
-# Si tienes go.sum, descomenta la siguiente línea y modifica la de arriba:
-# COPY go.mod go.sum ./
-# RUN go mod download
+COPY go.mod go.sum ./
+RUN go mod download
 
 # Copiar el código fuente
 COPY . .
 
 # Compilar de forma estática
+RUN go mod tidy
 RUN CGO_ENABLED=0 GOOS=linux go build -o /thermostat-sim ./main.go
 
 # ETAPA 2: Producción

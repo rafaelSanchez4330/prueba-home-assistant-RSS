@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "auth_provider.homeassistant",
+  "data": {
+    "users": [
+      {
+        "username": "rafaelhome",
+        "password": "JDJiJDEyJEZzTXBSUTYvUGszS2J4Z0ZhWGxtWmVlUFV5SXBiV3pxNEl5T2dTcGRQZFZHM1pNMU14VGhH"
+      }
+    ]
+  }
+}

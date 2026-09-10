@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "minor_version": 1,
+  "key": "person",
+  "data": {
+    "items": [
+      {
+        "id": "rafael_sanchez_saucedo",
+        "name": "Rafael Sánchez Saucedo",
+        "user_id": "9dd6daa7e2c34c54b1e731ea64d72f8c",
+        "device_trackers": []
+      }
+    ]
+  }
+}

@@ -22,6 +22,22 @@ services:
     networks:
       - iot_net
 
+  homeassistant:
+    image: lscr.io/linuxserver/homeassistant:latest
+    container_name: homeassistant
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Mexico_City
+    volumes:
+      - ./config:/config
+    ports:
+      - 8123:8123
+    depends_on:
+      - mosquitto
+    networks:
+      - iot_net
+
 networks:
   iot_net:
     driver: bridge
